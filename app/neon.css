@@ -1,0 +1,90 @@
+:root {
+  /* Base app colors */
+  --background: 220 27% 9%;     /* deep navy slate */
+  --foreground: 210 20% 96%;
+  --muted: 220 26% 16%;
+  --muted-foreground: 215 12% 65%;
+  --border: 220 18% 22%;
+
+  /* Neon accents */
+  --neon-cyan: 187 92% 55%;
+  --neon-indigo: 226 90% 60%;
+  --neon-lime: 96 100% 62%;
+
+  /* Sidebar theme variables (shadcn sidebar supports theming via CSS vars) [^1] */
+  --sidebar-background: 220 27% 9%;
+  --sidebar-foreground: 210 20% 96%;
+  --sidebar-primary: 210 20% 96%;
+  --sidebar-primary-foreground: 220 27% 9%;
+  --sidebar-accent: 222 25% 14%;
+  --sidebar-accent-foreground: 210 20% 96%;
+  --sidebar-border: 220 18% 22%;
+  --sidebar-ring: var(--neon-cyan);
+}
+
+.dark {
+  --background: 220 27% 8%;
+  --foreground: 210 20% 96%;
+}
+
+.neon-bg {
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 30% at 20% 10%, rgba(0, 255, 255, 0.08), transparent 70%),
+    radial-gradient(35% 25% at 80% 20%, rgba(0, 140, 255, 0.06), transparent 70%),
+    radial-gradient(50% 40% at 50% 80%, rgba(0, 255, 170, 0.05), transparent 70%),
+    linear-gradient(120deg, hsl(220 27% 9%), hsl(223 27% 10%));
+  filter: saturate(115%);
+  animation: gradientMove 20s ease-in-out infinite alternate;
+}
+
+.neon-text {
+  color: hsl(var(--neon-cyan));
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.4), 0 0 30px rgba(34, 211, 238, 0.25);
+}
+
+.neon-card {
+  border: 1px solid hsl(var(--border));
+  box-shadow:
+    0 0 0 1px hsl(var(--border)),
+    0 0 20px rgba(0, 255, 255, 0.05),
+    inset 0 0 20px rgba(0, 255, 255, 0.02);
+  background: linear-gradient(180deg, hsl(220 26% 12%), hsl(222 26% 10%));
+}
+
+.neon-frame {
+  box-shadow:
+    0 0 0 1px hsl(var(--border)),
+    0 0 25px rgba(34, 211, 238, 0.09),
+    inset 0 0 40px rgba(34, 211, 238, 0.05);
+}
+
+.neon-glow {
+  box-shadow:
+    0 0 0 1px hsl(var(--sidebar-border)),
+    0 0 16px rgba(34, 211, 238, 0.18) !important;
+}
+
+.neon-glow-soft {
+  box-shadow:
+    0 0 0 1px hsl(var(--border)),
+    0 0 14px rgba(34, 211, 238, 0.12);
+}
+
+.neon-sidebar [data-sidebar="sidebar"] {
+  background: linear-gradient(180deg, hsl(var(--sidebar-background)), hsl(220 27% 8%));
+  border-right: 1px solid hsl(var(--sidebar-border));
+}
+
+.hover\:neon-ring:hover {
+  box-shadow:
+    0 0 0 1px hsl(var(--border)),
+    0 0 20px rgba(34, 211, 238, 0.22);
+}
+
+@keyframes gradientMove {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-2%) scale(1.02); }
+}
